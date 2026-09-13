@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>L'Ombre Des Fables</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="tree-container"></div>
+    <canvas id="bg-canvas"></canvas>
+    <nav>
+    <img src="hand_sketch_v2.png" alt="Logo" class="nav-logo">
+    <span class="nav-title">L'Ombre Des Fables</span>
+    <div class="nav-links">
+        <a href="#projet">Le Projet</a>
+        <a href="#equipe">L'Équipe</a>
+        <a href="#miseenplace">La Mise en Place</a>
+        <a href="#rendu">Le Rendu</a>
+    </div>
+</nav>
+
+    <header>
+    <div class="header-text">
+        <p class="kicker">Olympiades des Sciences de l'Ingénieur</p>
+        <h1>L'Ombre Des Fables</h1>
+        <p class="header-subtitle">Un bras robotisé au service des arts traditionnels</p>
+    </div>
+    <img src="hand_sketch.png" alt="Croquis de la main robotique" class="header-sketch">
+</header>
+
+    <section id="projet">
+        <h2>Le Projet</h2>
+        <p class="tagline">L'art des mains, l'âme des fables</p>
+        <p class="question">Comment un bras robotisé peut-il permettre de redécouvrir des formes d'arts traditionnels tout en proposant une alternative éducative et créative aux écrans pour les enfants ?</p>
+    </section>
+
+    <section id="equipe">
+        <h2>L'Équipe</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-photo"></div>
+                <p class="team-name">Prénom Nom</p>
+            </div>
+            <div class="team-card">
+                <div class="team-photo"></div>
+                <p class="team-name">Prénom Nom</p>
+            </div>
+            <div class="team-card">
+                <div class="team-photo"></div>
+                <p class="team-name">Prénom Nom</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="miseenplace">
+        <h2>La Mise en Place</h2>
+        <div class="components-grid">
+            <div class="component">
+                <div class="component-photo"></div>
+                <span class="badge">Servo moteur</span>
+            </div>
+            <div class="component">
+                <div class="component-photo"></div>
+                <span class="badge">Carte Arduino</span>
+            </div>
+            <div class="component">
+                <div class="component-photo"></div>
+                <span class="badge">Potentiomètre</span>
+            </div>
+        </div>
+        <p>(Ici tu pourras raconter les étapes : câblage, soudure, difficultés rencontrées comme les courts-circuits, et comment vous les avez réglées.)</p>
+    </section>
+
+    <section id="rendu">
+        <h2>Le Rendu</h2>
+        <p>(Photos et vidéo de la main en action arriveront ici)</p>
+        <button class="cta-button">Lancer la démo</button>
+    </section>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="tree3d.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
