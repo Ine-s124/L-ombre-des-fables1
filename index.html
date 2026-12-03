@@ -89,11 +89,36 @@
         <p>(Ici tu pourras raconter les étapes : câblage, soudure, difficultés rencontrées comme les courts-circuits, et comment vous les avez réglées.)</p>
     </section>
 
-    <section id="rendu">
+        <section id="rendu">
         <h2>Le Rendu</h2>
         <p>(Photos et vidéo de la main en action arriveront ici)</p>
-        <button class="cta-button">Lancer la démo</button>
+        <button class="cta-button" id="ouvrir-interface">Lancer la main</button>
     </section>
+
+    <!-- Interface de commande de la main -->
+    <dialog id="interface-main">
+        <button type="button" id="fermer-interface">Fermer la fenêtre</button>
+        <h2>Commande de la main</h2>
+        <p id="etat-connexion">Main non connectée</p>
+
+        <div id="choix-mode">
+            <p>Choisissez un mode :</p>
+            <button type="button" class="cta-button" id="btn-manuel">Mode manuel</button>
+            <button type="button" class="cta-button" id="btn-fable">Mode fable</button>
+        </div>
+
+        <div id="mode-manuel" hidden>
+            <div id="main-visuelle"></div>
+            <div id="liste-doigts"></div>
+            <button type="button" class="cta-button" id="btn-ouvrir">Ouvrir</button>
+            <button type="button" class="cta-button" id="btn-fermer">Fermer</button>
+            <button type="button" class="cta-button" id="btn-repos">90°</button>
+        </div>
+
+        <div id="mode-fable" hidden>
+            <p>Bientôt disponible</p>
+        </div>
+    </dialog>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="tree3d.js"></script>
 <script src="script.js"></script>
