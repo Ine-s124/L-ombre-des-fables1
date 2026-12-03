@@ -101,3 +101,82 @@ window.addEventListener('scroll', () => {
         mainTitle.classList.remove('faded');
     }
 });
+
+// ===== Interface de commande de la main =====
+const ANGLE_MIN = 45;
+const ANGLE_MAX = 130;
+const ANGLE_REPOS = 90;
+const PAS = 5;
+const DOIGTS = ['Pouce', 'Index', 'Majeur', 'Annulaire', 'Auriculaire']; // A1 à A5
+
+const fenetre = document.getElementById('interface-main');
+const modeManuel = document.getElementById('mode-manuel');
+const modeFable = document.getElementById('mode-fable');
+const commandes = [];
+
+// Protection : l'angle reste toujours entre 45° et 130°
+function limiterAngle(angle) {
+    return Math.min(ANGLE_MAX, Math.max(ANGLE_MIN, angle));
+}
+
+// C'est ici que nous ajouterons plus tard l'envoi vers Flask
+function envoyerCommande(numeroDoigt, angle) {
+    console.log(`Simulation : ${DOIGTS[numeroDoigt]} à ${angle}°`);
+}
+
+function reglerDoigt(numero, angle) {
+    const angleSur = limiterAngle(Number(angle));
+    const doigt = commandes[numero];
+    doigt.curseur.value = angleSur;
+    doigt.valeur.textContent = angleSur + '°';
+    // Dessin : 45° = doigt tendu, 130° = doigt plié (à vérifier)
+    doigt.dessin.style.height = (ANGLE_MAX - angleSur + 35) + 'px';
+    envoyerCommande(numero, angleSur);
+}
+
+function reglerTousLesDoigts(angle) {
+    DOIGTS.forEach((nom, numero) => reglerDoigt(numero, angle));
+}
+
+// Création des cinq doigts et des cinq curseurs
+DOIGTS.forEach((nom, numero) => {
+    const dessin = document.createElement('div');
+    dessin.className = 'doigt';
+    dessin.title = nom;
+    document.getElementById('main-visuelle').appendChild(dessin);
+
+    const ligne = document.createElement('label');
+    ligne.className = 'ligne-doigt';
+    ligne.innerHTML = `<span>${nom}</span>
+        <input type="range" min="${ANGLE_MIN}" max="${ANGLE_MAX}" step="${PAS}">
+        <span></span>`;
+    document.getElementById('liste-doigts').appendChild(ligne);
+
+    const curseur = ligne.querySelector('input');
+    const valeur = ligne.querySelector('span:last-child');
+    commandes.push({ curseur, valeur, dessin });
+    curseur.addEventListener('input', () => reglerDoigt(numero, curseur.value));
+});
+
+reglerTousLesDoigts(ANGLE_REPOS);
+
+// Ouverture, fermeture et choix du mode
+function choisirMode(mode) {
+    modeManuel.hidden = mode !== 'manuel';
+    modeFable.hidden = mode !== 'fable';
+}
+
+function clic(id, action) {
+    document.getElementById(id).addEventListener('click', action);
+}
+
+clic('ouvrir-interface', () => {
+    choisirMode(null);
+    fenetre.showModal();
+});
+clic('fermer-interface', () => fenetre.close());
+clic('btn-manuel', () => choisirMode('manuel'));
+clic('btn-fable', () => choisirMode('fable'));
+clic('btn-ouvrir', () => reglerTousLesDoigts(ANGLE_MIN));
+clic('btn-fermer', () => reglerTousLesDoigts(ANGLE_MAX));
+clic('btn-repos', () => reglerTousLesDoigts(ANGLE_REPOS));
