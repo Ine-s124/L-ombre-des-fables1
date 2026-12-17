@@ -43,6 +43,14 @@ def commande(doigt, angle):
 
     return jsonify({"message": "Commande envoyée", "doigt": doigt, "angle": angle})
 
+@app.route("/etat")
+def etat():
+    connecte = arduino is not None and arduino.is_open
+
+    return jsonify({
+        "connecte": connecte
+    })
+
 if __name__ == "__main__":
     connecter_arduino()
     app.run(host="127.0.0.1", port=5000, debug=False)
