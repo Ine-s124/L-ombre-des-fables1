@@ -127,10 +127,13 @@ function envoyerCommande(numeroDoigt, angle) {
 function reglerDoigt(numero, angle) {
     const angleSur = limiterAngle(Number(angle));
     const doigt = commandes[numero];
+
     doigt.curseur.value = angleSur;
     doigt.valeur.textContent = angleSur + '°';
-    // Dessin : 45° = doigt tendu, 130° = doigt plié (à vérifier)
-    doigt.dessin.style.height = (ANGLE_MAX - angleSur + 35) + 'px';
+
+    // Animation : 45° = doigt fermé, 130° = doigt ouvert
+    doigt.dessin.style.height = (angleSur - ANGLE_MIN + 35) + 'px';
+
     envoyerCommande(numero, angleSur);
 }
 
@@ -177,6 +180,9 @@ clic('ouvrir-interface', () => {
 clic('fermer-interface', () => fenetre.close());
 clic('btn-manuel', () => choisirMode('manuel'));
 clic('btn-fable', () => choisirMode('fable'));
-clic('btn-ouvrir', () => reglerTousLesDoigts(ANGLE_MIN));
-clic('btn-fermer', () => reglerTousLesDoigts(ANGLE_MAX));
+// Ouvrir la main : 130°
+clic('btn-ouvrir', () => reglerTousLesDoigts(ANGLE_MAX));
+
+// Fermer la main : 45°
+clic('btn-fermer', () => reglerTousLesDoigts(ANGLE_MIN));
 clic('btn-repos', () => reglerTousLesDoigts(ANGLE_REPOS));
