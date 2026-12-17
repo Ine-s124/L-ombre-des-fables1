@@ -119,10 +119,39 @@ function limiterAngle(angle) {
     return Math.min(ANGLE_MAX, Math.max(ANGLE_MIN, angle));
 }
 
-// C'est ici que nous ajouterons plus tard l'envoi vers Flask
+
+// File d'attente pour envoyer les commandes une par une
+let fileCommandes = Promise.resolve();
+
 function envoyerCommande(numeroDoigt, angle) {
-    console.log(`Simulation : ${DOIGTS[numeroDoigt]} à ${angle}°`);
+    const nomsDoigts = [
+        'pouce',
+        'index',
+        'majeur',
+        'annulaire',
+        'auriculaire'
+    ];
+
+    const doigt = nomsDoigts[numeroDoigt];
+
+    fileCommandes = fileCommandes
+        .then(() => {
+            return fetch(`/commande/${doigt}/${angle}`);
+        })
+        .then(reponse => {
+            if (!reponse.ok) {
+                throw new Error(`Erreur HTTP ${reponse.status}`);
+            }
+            return reponse.json();
+        })
+        .then(data => {
+            console.log("Commande envoyée :", data);
+        })
+        .catch(erreur => {
+            console.error("Erreur de communication :", erreur);
+        });
 }
+
 
 function reglerDoigt(numero, angle) {
     const angleSur = limiterAngle(Number(angle));
