@@ -112,6 +112,31 @@ const DOIGTS = ['Pouce', 'Index', 'Majeur', 'Annulaire', 'Auriculaire']; // A1 �
 const fenetre = document.getElementById('interface-main');
 const modeManuel = document.getElementById('mode-manuel');
 const modeFable = document.getElementById('mode-fable');
+// --- Actualisation de l'état de connexion ---
+const etatConnexion = document.getElementById('etat-connexion');
+
+function actualiserConnexion() {
+    fetch('/etat')
+        .then(reponse => reponse.json())
+        .then(data => {
+            if (data.connecte) {
+                etatConnexion.textContent = 'Arduino connecté';
+                etatConnexion.style.color = '#22c55e';
+            } else {
+                etatConnexion.textContent = 'Arduino non connecté';
+                etatConnexion.style.color = '#ef4444';
+            }
+        })
+        .catch(() => {
+            etatConnexion.textContent = 'Serveur non connecté';
+            etatConnexion.style.color = '#ef4444';
+        });
+}
+
+// Vérification toutes les 2 secondes
+actualiserConnexion();
+setInterval(actualiserConnexion, 2000);
+
 const commandes = [];
 
 // Protection : l'angle reste toujours entre 45° et 130°
